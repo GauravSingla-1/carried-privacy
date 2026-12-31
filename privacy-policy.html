@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Carried (SkyDev Digital Lab)</title>
+  <meta name="description" content="Privacy Policy for Carried — WhatsApp Chat Stats by SkyDev Digital Lab. 100% on-device offline parsing with zero INTERNET permission and zero data collection.">
+  <style>
+    :root {
+      --canvas: #F6F7F9;
+      --surface: #FFFFFF;
+      --inset: #ECEFF4;
+      --hairline: #DFE3EC;
+      --hairline-strong: #C5CCDA;
+      --ink: #0B0D12;
+      --ink-secondary: #4A5262;
+      --ink-muted: #7B8497;
+      --cobalt: #2552FF;
+      --cobalt-soft: #EAEFFF;
+      --mint: #00A870;
+      --mint-text: #047857;
+      --mint-soft: #E4FAF2;
+      --coral: #FF3B5C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 20px 64px;
+      background-color: var(--canvas);
+      background-image:
+        radial-gradient(circle at 16% 6%, rgba(255, 255, 255, 0.92), transparent 52%),
+        radial-gradient(circle at 12% 28%, rgba(37, 82, 255, 0.05), transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(255, 59, 92, 0.04), transparent 48%);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      box-shadow:
+        0 1px 2px rgba(11, 13, 18, 0.04),
+        0 16px 40px -16px rgba(11, 13, 18, 0.08);
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 20px 34px;
+      border-bottom: 1px solid var(--hairline);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .pill-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      border: 1px solid rgba(0, 168, 112, 0.24);
+      color: var(--mint-text);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--mint);
+      flex-shrink: 0;
+    }
+
+    main {
+      padding: 36px 34px 42px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .meta {
+      margin: 0 0 28px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .meta strong {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--inset);
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline);
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 30px;
+    }
+
+    .promise-tile {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+
+    .promise-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 5px;
+    }
+
+    .promise-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .promise-body {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--ink);
+      margin: 0 0 26px;
+    }
+
+    section {
+      padding-top: 22px;
+      margin-top: 22px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li strong,
+    p strong {
+      color: var(--ink);
+    }
+
+    .callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--cobalt-soft);
+      border: 1px solid rgba(37, 82, 255, 0.20);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--cobalt);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 18px 34px;
+      border-top: 1px solid var(--hairline);
+      background: var(--canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 12px 36px;
+      }
+      .topbar,
+      main,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      .promise-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="topbar">
+      <div class="brand" aria-label="Carried">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <path d="M13 11L18.7 22.4H7.3L13 11Z" fill="#C2CAD8" stroke="#0B0D12" stroke-width="1.4" stroke-linejoin="round"/>
+          <line x1="2.6" y1="12" x2="23.4" y2="5.7" stroke="#0B0D12" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="3.9" cy="15.1" r="2.1" fill="#2552FF"/>
+          <circle cx="22.1" cy="8.8" r="1.7" fill="#FF3B5C"/>
+          <circle cx="13" cy="8.8" r="3.2" fill="#2552FF"/>
+          <circle cx="12.2" cy="8.0" r="1.0" fill="#FFFFFF" fill-opacity="0.72"/>
+        </svg>
+        <span>Carried</span>
+      </div>
+      <span class="pill-verified">
+        <span class="pill-dot" aria-hidden="true"></span>
+        100% Offline &middot; Zero Data Collected
+      </span>
+    </header>
+
+    <main>
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        <span>Developer: <strong>SkyDev Digital Lab</strong></span>
+        <span>App: <strong>Carried &mdash; WhatsApp Chat Stats</strong></span>
+        <span>Package: <code>com.skylinedigitaldev.carried</code></span>
+        <span>Effective: <strong>December 31, 2026</strong></span>
+      </div>
+
+      <div class="promise-grid" role="list" aria-label="Privacy guarantees">
+        <div class="promise-tile" role="listitem">
+          <div class="promise-kicker">On-Device Only</div>
+          <div class="promise-title">Local Parsing</div>
+          <div class="promise-body">Chats stay inside your phone's memory and are never uploaded.</div>
+        </div>
+        <div class="promise-tile" role="listitem">
+          <div class="promise-kicker">Zero Network</div>
+          <div class="promise-title">No Internet Permission</div>
+          <div class="promise-body"><code>INTERNET</code> is absent from the Android manifest by design.</div>
+        </div>
+        <div class="promise-tile" role="listitem">
+          <div class="promise-kicker">Zero Tracking</div>
+          <div class="promise-title">No Ads or Analytics</div>
+          <div class="promise-body">No accounts, no SDKs, no telemetry, and 1-tap history Clear.</div>
+        </div>
+      </div>
+
+      <p class="lead">
+        <strong>Carried</strong> is an offline WhatsApp chat scale and summary tool built by
+        <strong>SkyDev Digital Lab</strong>. Your private conversations are yours alone: Carried
+        processes exported chat files strictly on your Android device and does not collect,
+        transmit, sell, or share any personal or message data.
+      </p>
+
+      <section>
+        <h2><span class="num">1</span>100% On-Device Offline Parsing</h2>
+        <p>
+          When you share an exported WhatsApp chat directly to Carried (via WhatsApp's Share Sheet)
+          or pick a saved <code>.txt</code> or <code>.zip</code> file from your device, Carried reads
+          and analyzes that file exclusively in local memory on your phone.
+        </p>
+        <ul>
+          <li>Raw chat transcripts are <strong>never uploaded</strong> to any server or cloud service.</li>
+          <li>Raw chat transcripts are <strong>never saved</strong> to permanent storage by Carried.</li>
+          <li>Android cloud backup is explicitly disabled (<code>android:allowBackup="false"</code>) so local app storage is not synced to cloud backups.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">2</span>Zero Internet Permission</h2>
+        <p>
+          Carried intentionally does <strong>not</strong> declare <code>android.permission.INTERNET</code>
+          or any network state permissions in its Android manifest. The app cannot open network
+          connections, send telemetry, or contact external servers — even in the background.
+        </p>
+        <div class="callout">
+          <strong>Verifiable by design:</strong> You can inspect Carried's installed permissions in
+          Android Settings at any time. No network access, contacts access, location, camera, or
+          microphone permissions are requested.
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">3</span>Zero Analytics, Ads, or Third-Party SDKs</h2>
+        <ul>
+          <li>No user accounts, sign-ins, phone numbers, or email collection.</li>
+          <li>No analytics, advertising networks, tracking pixels, or crash-reporting SDKs.</li>
+          <li>No third-party data processors or data sharing of any kind.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">4</span>Local-Only Summary History &amp; 1-Tap Clear</h2>
+        <p>
+          To let you revisit recent chat stats without re-importing the file, Carried stores only
+          computed summary metrics (such as carry split percentages, message counts, median reply
+          times, peak hour, top emoji counts, and short streak labels) in private app storage on
+          your device.
+        </p>
+        <p>
+          You stay in complete control: tap <strong>Clear</strong> next to <strong>RECENT CHATS</strong>
+          on the Home screen to erase all saved summaries in one tap, or uninstall the app to remove
+          all local data permanently.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">5</span>Optional User-Initiated Sharing &amp; Saving</h2>
+        <p>
+          Carried creates a shareable PNG summary card only when you explicitly tap
+          <strong>Share Card</strong> or the <strong>Save 9:16 Story</strong> button:
+        </p>
+        <ul>
+          <li><strong>Share Card:</strong> Passes a temporary PNG image through Android's system share sheet to the app you select.</li>
+          <li><strong>Save 9:16 Story:</strong> Saves the rendered PNG card to your device's local gallery (<code>Pictures/Carried</code>).</li>
+          <li><strong>1-Tap Hide Names:</strong> You can mask real names (for example, <code>You vs. P***</code>) before sharing or saving any card.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">6</span>Children's Privacy</h2>
+        <p>
+          Because Carried does not collect or transmit any personal information from any user,
+          it does not knowingly collect personal information from children or minors.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">7</span>Changes &amp; Contact</h2>
+        <p>
+          If we ever update this Privacy Policy, the revised version will be posted here with an
+          updated effective date. If you have questions about Carried or this Privacy Policy,
+          contact <strong>SkyDev Digital Lab</strong> at
+          <a href="mailto:skylinedigitaldev@gmail.com">skylinedigitaldev@gmail.com</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 SkyDev Digital Lab</span>
+      <span>Carried &middot; WhatsApp Chat Scale</span>
+    </footer>
+  </div>
+</body>
+</html>
